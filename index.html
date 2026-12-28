@@ -57,6 +57,22 @@ article p{margin-bottom:4px}article time{margin-bottom:16px}
 @media(max-width:850px){#timeline article{display:flex;align-items:start;gap:12px}#timeline .cap{margin-top:4px!important}}
 @media(max-width:560px){.tools{gap:12px;font-size:1rem}.order{font-size:.87rem;max-width:47%}.order select{padding-right:17px}.finder{gap:6px}.finder svg{width:16px}}
 @media(max-width:420px){.tools{flex-wrap:wrap;gap:4px}.finder{flex-basis:100%;max-width:none}.order{margin-left:auto;max-width:100%}}
+
+/* Balance CJK section headings with the smaller cap height of the Latin display face. */
+html:is([lang=ko],[lang=ja],[lang=zh-CN]) h2{
+ font-size:clamp(1.5rem,2.27vw,2.6rem);line-height:1.3;letter-spacing:.01em;
+}
+html[lang=ko] :is(h2,article p,.row small){word-break:keep-all}
+h2,h3,article p{text-wrap:balance}
+@media(max-width:740px){
+ html:is([lang=ko],[lang=ja],[lang=zh-CN]) h2{font-size:clamp(1.3125rem,6.2vw,1.5rem);gap:12px}
+}
+@media(min-width:360px) and (max-width:420px){
+ .tools{flex-wrap:nowrap;gap:12px}.finder{flex-basis:0}.order{max-width:47%}
+}
+@media(max-width:359px){
+ .row{display:grid;gap:9px}.row .link{justify-self:start}
+}
 </style>
 <header><a class="brand" href="#top" aria-label="Yi Film Archive"><img src="Yi.png" alt="" width="21" height="22" style="object-fit:contain"><span>Film Archive</span></a><nav><a href="#films" data-t="0">Films</a><a href="#extras" data-t="1">Extras</a><label class="languages"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.45" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12H22"/></svg><select id="lang" aria-label="Language"><option value="en">English</option><option value="zh-CN">简体中文</option><option value="ko">한국어</option><option value="ja">日本語</option><option value="es">Español</option><option value="id">Bahasa Indonesia</option></select></label></nav></header>
 <div class="hero"><div class="work-mark">RBMK</div><h1 aria-label="Arian ♥ Caleb">Arian <svg class="heart" aria-hidden="true" viewBox="0 0 52 50" fill="none" stroke="white" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M25 18C21 -1 2 1 4 16C5 26 19 38 26 46C30 35 51 19 47 9C43 -1 30 5 25 19"/></svg> Caleb</h1><p data-t="2">Different universes. Different stories. Always them.</p></div>
