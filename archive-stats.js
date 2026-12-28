@@ -1,6 +1,6 @@
-// Cookieless archive metrics. Leave blank until the owner provides a public Umami website ID.
+// Cookieless archive metrics.
 (() => {
-  const websiteId = '';
+  const websiteId = '682b1e92-1b31-4770-a2d7-2cc4281dc8fc';
   if (location.hostname !== 'yi99880.github.io') return;
   // Retire only the archive's own former analytics settings and cookies.
   try {
@@ -15,6 +15,7 @@
   if (!websiteId || navigator.doNotTrack === '1' || navigator.globalPrivacyControl) return;
 
   const script = document.createElement('script');
+  script.defer = true;
   script.src = 'https://cloud.umami.is/script.js';
   script.dataset.websiteId = websiteId;
   script.dataset.excludeSearch = 'true';
