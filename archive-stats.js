@@ -42,7 +42,7 @@
     }
     const title = work.querySelector('h3, strong, #storyTitle')?.textContent;
     if (a.matches('.full')) track('photo_open',title);
-    else if (a.origin !== location.origin) track('work_click',title);
+    else if (a.origin !== location.origin) track('work_click',title,{platform:a.hostname === 'b23.tv' ? 'Bilibili' : 'X'});
   }
   document.addEventListener('click',click);
   document.addEventListener('auxclick',e => { if (e.button === 1) click(e) });
