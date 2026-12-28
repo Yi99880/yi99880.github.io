@@ -16,7 +16,14 @@ const translations={
     "X",
     "Douyin",
     "Bilibili",
-    "Xiaohongshu"
+    "Xiaohongshu",
+    "Search by title",
+    "Original layout",
+    "Newest first",
+    "Oldest first",
+    "No matching titles",
+    "Clear search",
+    "Sort by release date"
   ],
   "zh-CN": [
     "正片",
@@ -35,7 +42,14 @@ const translations={
     "X",
     "抖音",
     "哔哩哔哩",
-    "小红书"
+    "小红书",
+    "搜索作品名",
+    "默认排版",
+    "最新优先",
+    "最早优先",
+    "没有找到相关作品",
+    "清空搜索",
+    "按发布日期排序"
   ],
   "ko": [
     "본편",
@@ -54,7 +68,14 @@ const translations={
     "엑스",
     "더우인",
     "빌리빌리",
-    "샤오훙수"
+    "샤오훙수",
+    "제목 검색",
+    "기본 보기",
+    "최신순",
+    "오래된순",
+    "검색 결과가 없습니다",
+    "검색어 지우기",
+    "공개일순 정렬"
   ],
   "ja": [
     "本編",
@@ -73,7 +94,14 @@ const translations={
     "エックス",
     "抖音（ドウイン）",
     "ビリビリ",
-    "小紅書（シャオホンシュー）"
+    "小紅書（シャオホンシュー）",
+    "作品名で検索",
+    "通常表示",
+    "新しい順",
+    "古い順",
+    "該当する作品はありません",
+    "検索をクリア",
+    "公開日順に並べ替え"
   ],
   "es": [
     "Películas",
@@ -92,7 +120,14 @@ const translations={
     "X",
     "Douyin",
     "Bilibili",
-    "Xiaohongshu"
+    "Xiaohongshu",
+    "Buscar por título",
+    "Vista original",
+    "Más recientes",
+    "Más antiguos",
+    "No se encontraron títulos",
+    "Borrar búsqueda",
+    "Ordenar por fecha de estreno"
   ],
   "id": [
     "Film",
@@ -111,9 +146,42 @@ const translations={
     "X",
     "Douyin",
     "Bilibili",
-    "Xiaohongshu"
+    "Xiaohongshu",
+    "Cari judul",
+    "Tampilan awal",
+    "Terbaru",
+    "Terlama",
+    "Judul tidak ditemukan",
+    "Hapus pencarian",
+    "Urutkan menurut tanggal rilis"
   ]
 };
+const searchBox=document.querySelector('#query'),order=document.querySelector('#order'),clearButton=document.querySelector('#clear');
+const timeline=document.querySelector('#timeline'),empty=document.querySelector('#empty');
+const normalize=s=>s.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');
+const items=[...document.querySelectorAll('main article,main .row')].map(el=>({
+ el,home:el.parentElement,section:el.closest('section'),time:el.querySelector('time'),
+ title:normalize(el.querySelector('h3,strong').textContent),alias:normalize(el.dataset.alias||'')
+}));
+function render(){
+ const q=normalize(searchBox.value),grouped=order.value==='original';
+ const sorted=grouped?items:[...items].sort((a,b)=>(order.value==='new'?-1:1)*a.time.dateTime.localeCompare(b.time.dateTime));
+ for(const item of sorted){
+   item.el.hidden=!(item.title.includes(q)||item.alias.includes(q));
+   (grouped?item.home:timeline).append(item.el);
+ }
+ const none=items.every(x=>x.el.hidden);
+ for(const section of document.querySelectorAll('main section'))section.hidden=!grouped||!items.some(x=>x.section===section&&!x.el.hidden);
+ timeline.hidden=grouped||none;
+ empty.hidden=!none;
+ clearButton.hidden=!searchBox.value;
+}
+function resetSearch(){searchBox.value='';render();searchBox.focus()}
+clearButton.onclick=resetSearch;
+empty.querySelector('button').onclick=resetSearch;
+searchBox.oninput=render;order.onchange=render;
+document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>{order.value='original';searchBox.value='';render()}));
+render();
 const menu=document.querySelector('#lang');
 function switchLanguage(code){
  if(!Object.hasOwn(translations,code))code='en';
@@ -121,6 +189,12 @@ function switchLanguage(code){
  document.documentElement.lang=menu.value=code;
  document.querySelectorAll('[data-t]').forEach(el=>el.textContent=t[el.dataset.t]);
  menu.setAttribute('aria-label',t[10]);
+ searchBox.placeholder=t[17];
+ searchBox.setAttribute('aria-label',t[17]);
+ clearButton.setAttribute('aria-label',t[22]);
+ order.setAttribute('aria-label',t[23]);
+ const fmt=new Intl.DateTimeFormat(code,{dateStyle:'medium',timeZone:'UTC'});
+ for(const item of items)item.time.textContent=fmt.format(new Date(item.time.dateTime));
  try{localStorage.setItem('archiveLanguage',code)}catch{}
 }
 menu.addEventListener('change',()=>switchLanguage(menu.value));
