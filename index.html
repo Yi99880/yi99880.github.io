@@ -2,79 +2,8 @@
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Arian &amp; Caleb — Yi’s Film Archive</title>
 <link rel="stylesheet" href="theme.css">
-<style>
-@font-face{font-family:Poster;src:url(CG.ttf);font-display:swap}
-@font-face{font-family:Poster;src:url(CI.ttf);font-style:italic;font-display:swap}
-
-
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);background:var(--base);font:1rem/1.55 Arial,sans-serif;--line:#ffffff32}a,button{color:inherit;text-decoration:none;transition:color .2s}a:hover,button:hover{color:var(--accent)}button{background:none;border:0;font:inherit;cursor:pointer;padding:0}header,nav,footer,.row,.brand,.link,.cap{display:flex;align-items:center}header,footer,.row{justify-content:space-between}header{padding:0 5%;height:72px;background:var(--base)}.brand{gap:12px}.brand span,.cap,.eyebrow{font-size:.78rem;text-transform:uppercase;letter-spacing:.105em}.brand span{font:500 1.16rem/1 Poster,Georgia,serif;letter-spacing:.012em;text-transform:none;border-left:1px solid var(--line);padding-left:12px}nav{gap:32px;font-size:.93rem}nav button{padding-left:23px;border-left:1px solid var(--line)}.hero{height:clamp(420px,39vw,760px);position:relative;display:grid;align-content:end;text-align:center;padding:0 12px 3vw;background:linear-gradient(transparent 42%,var(--shade) 62%,var(--base)),var(--cover) center 51%/cover}
-h1,h2,h3,.row strong{font-family:'Times New Roman',serif;font-weight:400;margin:0;line-height:1.06}h1{font-family:Poster,serif;text-transform:uppercase;font-size:clamp(3.6rem,6.65vw,9rem);letter-spacing:.095em;padding-left:.095em;text-shadow:0 2px 20px #180e0c77}i{color:var(--accent);font-size:.9em}.hero p{font:italic clamp(1.05rem,1.55vw,1.65rem) Georgia,serif;margin:14px 0 0;color:var(--tagline)}
-main,footer{width:89%;max-width:1440px;margin:auto}section{padding:49px 0 20px}h2{font-family:Poster,Georgia,serif;display:flex;gap:22px;align-items:center;font-size:clamp(2rem,3vw,3.45rem);letter-spacing:-.02em;margin-bottom:28px}h2:after{content:"";flex:1;height:1px;background:var(--line)}h2:before{content:"✦";font-size:.55em;color:var(--accent)}.films{display:grid;grid-template-columns:1fr 1fr;gap:3.2vw}article img{width:100%;display:block;aspect-ratio:2.269;object-fit:contain;background:#000}.cap{color:var(--accent);margin:23px 0 12px}h3{font-size:clamp(1.8rem,2.55vw,3rem);letter-spacing:-.032em}article p{color:var(--body-copy);margin:14px 0 20px;max-width:54ch;line-height:1.65}article{display:flex;flex-direction:column;align-items:start}.link{gap:9px;font-size:.93rem;border-bottom:1px solid var(--underline);padding:5px 0;white-space:nowrap;margin-top:auto}.link svg{width:15px;height:15px}.row{padding:24px 0;border-bottom:1px solid var(--line);gap:10px}.row strong{font-size:clamp(1.4rem,2.2vw,2.4rem);letter-spacing:-.025em}.row .link{margin:0;border:0}.row:hover .link{color:var(--accent)}#extras h2{margin-bottom:4px}small{font-size:.85rem;color:var(--muted);margin-left:18px}footer{padding:32px 0 48px;color:var(--muted);font-size:.9rem}
-@media(max-width:740px){header{height:60px}.brand{gap:8px}.brand span{font-size:1.04rem;letter-spacing:.012em;padding-left:8px}nav{gap:14px;font-size:.875rem}nav button{padding-left:12px}.hero{height:96vw;max-height:475px;background-position:45% center;padding-bottom:21px}h1{font-size:9.25vw}.brand img{width:18px;height:19px}.hero p{font-size:1rem;margin-top:12px}.films{grid-template-columns:1fr;gap:42px}section{padding:28px 0 16px}h2{gap:14px;margin-bottom:20px}.cap{margin:16px 0 9px}article p{margin:10px 0}.row small{display:block;margin:6px 0 0}.row .link{font-size:.875rem}footer{padding:18px 0 36px}}
-@media(max-width:540px){nav a{display:none}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-.closing{display:flex;justify-content:center;align-items:center;gap:1.1rem;text-align:center;font:italic clamp(2rem,3.3vw,3.5rem)/1.2 Poster,serif;color:var(--accent);margin:clamp(2rem,5vw,5rem) auto}
-.closing:after,.closing:before{content:"";width:clamp(1.3rem,5vw,5rem);height:1px;background:currentColor;opacity:.5}
-.languages{display:flex;gap:8px;align-items:center;position:relative;color:var(--ink)}
-.languages:after{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 1px 1px 0;transform:rotate(45deg);position:absolute;right:3px;top:16px;pointer-events:none}
-select{appearance:none;cursor:pointer;border:0;background:transparent;color:inherit;font:inherit;padding:0 18px 0 0;height:40px;field-sizing:content}
-option{color:var(--ink);background:var(--base)}
-.heart{display:inline-block;width:.58em;height:.57em;vertical-align:.043em;transform:rotate(-9deg);margin:0 .012em}
-.row small{display:block;margin:7px 0 0;line-height:1.4}
-footer{border-top:1px solid var(--line);flex-direction:column;gap:30px}
-.accounts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:min(100%,980px);margin:0 auto;text-align:center;row-gap:28px}
-.accounts dt{position:relative;display:grid;place-items:center;width:42px;height:42px;border:1px solid rgba(255,255,255,.79);border-radius:50%;color:white;background:transparent;margin:0 auto 12px}
-.platform{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.accounts dd{margin:0;color:var(--body-copy);user-select:all;letter-spacing:.01em;font-size:.92rem}
-@media(max-width:760px){.accounts{grid-template-columns:repeat(2,minmax(0,1fr))}.accounts dd{font-size:.875rem}.accounts dt{margin-bottom:9px;width:38px;height:38px}}
-@media(max-width:345px){.accounts dd{letter-spacing:0;font-size:.825rem}}
-html:is([lang=ko],[lang=ja],[lang=zh-CN]) .cap{letter-spacing:.035em}
-@media(max-width:740px){.brand span{white-space:nowrap}.hero p{font-size:.96rem;text-wrap:balance}.languages{gap:5px}select{max-width:150px}}
-@media(max-width:360px){.languages svg{display:none}select{font-size:.8rem}}
-.work-mark{display:flex;align-items:center;justify-content:center;gap:.85rem;color:#fff6eb;letter-spacing:.32em;font:500 clamp(.78rem,1.03vw,1rem)/1.25 Arial,sans-serif;text-shadow:0 1px 6px #160b05;margin-bottom:clamp(6px,.8vw,14px)}
-.work-mark:before,.work-mark:after{content:"";width:2.1em;height:1px;background:currentColor;opacity:.6}
-.credits{text-align:center;line-height:1.9}.credits a{color:var(--accent);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;white-space:nowrap}
-.credits a:hover{color:var(--ink)}
-
-[hidden]{display:none!important}
-.tools,.finder,.order{display:flex;align-items:center}
-.tools{margin:clamp(22px,3vw,46px) auto 0;justify-content:space-between;gap:18px;color:var(--body-copy)}
-.finder{gap:10px;flex:1;min-width:0;max-width:380px;border-bottom:1px solid var(--line)}
-.finder:focus-within{border-color:var(--accent)}
-.finder svg{flex:none}.finder input{border:0;background:none;outline:none;color:var(--ink);font:inherit;width:100%;min-width:0;padding:10px 0}
-.finder input::placeholder{color:var(--muted)}.finder input::-webkit-search-cancel-button{display:none}
-#clear{font-size:1.4rem;padding:0 5px}.order{position:relative;font-size:.94rem}
-.order:after{content:"";position:absolute;right:3px;width:7px;height:7px;transform:rotate(45deg);border:solid var(--accent);border-width:0 1px 1px 0;pointer-events:none}
-.order select{height:44px;padding-right:24px;max-width:100%}
-#empty{text-align:center;padding:36px 0}#empty button{color:var(--accent);text-decoration:underline}
-time{display:block;font-size:.86rem;color:var(--muted);font-variant-numeric:tabular-nums;line-height:1.45;margin:7px 0 0}
-article p{margin-bottom:4px}article time{margin-bottom:16px}
-#timeline{margin-top:26px}
-#timeline article{display:grid;align-items:center;grid-template-columns:38% 1fr auto;gap:7px 28px;padding:28px 0;border-block:1px solid var(--line)}
-#timeline img{grid-row:1/5}#timeline .link{grid-area:1/3/5/4;margin:auto 0}
-#timeline article :is(.cap,h3,p,time){grid-column:2;margin:0}
-#timeline .row{padding-inline:0}
-#timeline .row+article{border-top:none}
-@media(max-width:850px){#timeline article{display:flex;align-items:start;gap:12px}#timeline .cap{margin-top:4px!important}}
-@media(max-width:560px){.tools{gap:12px;font-size:1rem}.order{font-size:.87rem;max-width:47%}.order select{padding-right:17px}.finder{gap:6px}.finder svg{width:16px}}
-@media(max-width:420px){.tools{flex-wrap:wrap;gap:4px}.finder{flex-basis:100%;max-width:none}.order{margin-left:auto;max-width:100%}}
-
-/* Balance CJK section headings with the smaller cap height of the Latin display face. */
-html:is([lang=ko],[lang=ja],[lang=zh-CN]) h2{
- font-size:clamp(1.5rem,2.27vw,2.6rem);line-height:1.3;letter-spacing:.01em;
-}
-html[lang=ko] :is(h2,article p,.row small){word-break:keep-all}
-h2,h3,article p{text-wrap:balance}
-@media(max-width:740px){
- html:is([lang=ko],[lang=ja],[lang=zh-CN]) h2{font-size:clamp(1.3125rem,6.2vw,1.5rem);gap:12px}
-}
-@media(min-width:360px) and (max-width:420px){
- .tools{flex-wrap:nowrap;gap:12px}.finder{flex-basis:0}.order{max-width:47%}
-}
-@media(max-width:359px){
- .row{display:grid;gap:9px}.row .link{justify-self:start}
-}
-</style>
-<header><a class="brand" href="#top" aria-label="Yi Film Archive"><img src="Yi.png" alt="" width="21" height="22" style="object-fit:contain"><span>Film Archive</span></a><nav><a href="#films" data-t="0">Films</a><a href="#extras" data-t="1">Extras</a><label class="languages"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.45" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12H22"/></svg><select id="lang" aria-label="Language"><option value="en">English</option><option value="zh-CN">简体中文</option><option value="ko">한국어</option><option value="ja">日本語</option><option value="es">Español</option><option value="id">Bahasa Indonesia</option></select></label></nav></header>
+<link rel="stylesheet" href="archive.css">
+<header><a class="brand" href="#top" aria-label="Yi Film Archive"><img src="Yi.png" alt="" width="21" height="22" style="object-fit:contain"><span>Film Archive</span></a><nav><div class="navlinks"><a href="#films" data-t="0">Films</a><a href="#extras" data-t="1">Extras</a><a href="gallery.html" data-t="24">Gallery</a></div><label class="languages"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.45" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12H22"/></svg><select id="lang" aria-label="Language"><option value="en">English</option><option value="zh-CN">简体中文</option><option value="ko">한국어</option><option value="ja">日本語</option><option value="es">Español</option><option value="id">Bahasa Indonesia</option></select></label></nav></header>
 <div class="hero"><div class="work-mark">RBMK</div><h1 aria-label="Arian ♥ Caleb">Arian <svg class="heart" aria-hidden="true" viewBox="0 0 52 50" fill="none" stroke="white" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M25 18C21 -1 2 1 4 16C5 26 19 38 26 46C30 35 51 19 47 9C43 -1 30 5 25 19"/></svg> Caleb</h1><p data-t="2">Different universes. Different stories. Always them.</p></div>
 <main>
 <div class="tools">
@@ -99,4 +28,4 @@ h2,h3,article p{text-wrap:balance}
 <div><dt><span class="platform" data-t="16">小红书</span><svg aria-hidden="true" width="31" height="31" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M22.405 9.879c.002.016.01.02.07.019h.725a.797.797 0 0 0 .78-.972.794.794 0 0 0-.884-.618.795.795 0 0 0-.692.794c0 .101-.002.666.001.777zm-11.509 4.808c-.203.001-1.353.004-1.685.003a2.528 2.528 0 0 1-.766-.126.025.025 0 0 0-.03.014L7.7 16.127a.025.025 0 0 0 .01.032c.111.06.336.124.495.124.66.01 1.32.002 1.981 0 .01 0 .02-.006.023-.015l.712-1.545a.025.025 0 0 0-.024-.036zM.477 9.91c-.071 0-.076.002-.076.01a.834.834 0 0 0-.01.08c-.027.397-.038.495-.234 3.06-.012.24-.034.389-.135.607-.026.057-.033.042.003.112.046.092.681 1.523.787 1.74.008.015.011.02.017.02.008 0 .033-.026.047-.044.147-.187.268-.391.371-.606.306-.635.44-1.325.486-1.706.014-.11.021-.22.03-.33l.204-2.616.022-.293c.003-.029 0-.033-.03-.034zm7.203 3.757a1.427 1.427 0 0 1-.135-.607c-.004-.084-.031-.39-.235-3.06a.443.443 0 0 0-.01-.082c-.004-.011-.052-.008-.076-.008h-1.48c-.03.001-.034.005-.03.034l.021.293c.076.982.153 1.964.233 2.946.05.4.186 1.085.487 1.706.103.215.223.419.37.606.015.018.037.051.048.049.02-.003.742-1.642.804-1.765.036-.07.03-.055.003-.112zm3.861-.913h-.872a.126.126 0 0 1-.116-.178l1.178-2.625a.025.025 0 0 0-.023-.035l-1.318-.003a.148.148 0 0 1-.135-.21l.876-1.954a.025.025 0 0 0-.023-.035h-1.56c-.01 0-.02.006-.024.015l-.926 2.068c-.085.169-.314.634-.399.938a.534.534 0 0 0-.02.191.46.46 0 0 0 .23.378.981.981 0 0 0 .46.119h.59c.041 0-.688 1.482-.834 1.972a.53.53 0 0 0-.023.172.465.465 0 0 0 .23.398c.15.092.342.12.475.12l1.66-.001c.01 0 .02-.006.023-.015l.575-1.28a.025.025 0 0 0-.024-.035zm-6.93-4.937H3.1a.032.032 0 0 0-.034.033c0 1.048-.01 2.795-.01 6.829 0 .288-.269.262-.28.262h-.74c-.04.001-.044.004-.04.047.001.037.465 1.064.555 1.263.01.02.03.033.051.033.157.003.767.009.938-.014.153-.02.3-.06.438-.132.3-.156.49-.419.595-.765.052-.172.075-.353.075-.533.002-2.33 0-4.66-.007-6.991a.032.032 0 0 0-.032-.032zm11.784 6.896c0-.014-.01-.021-.024-.022h-1.465c-.048-.001-.049-.002-.05-.049v-4.66c0-.072-.005-.07.07-.07h.863c.08 0 .075.004.075-.074V8.393c0-.082.006-.076-.08-.076h-3.5c-.064 0-.075-.006-.075.073v1.445c0 .083-.006.077.08.077h.854c.075 0 .07-.004.07.07v4.624c0 .095.008.084-.085.084-.37 0-1.11-.002-1.304 0-.048.001-.06.03-.06.03l-.697 1.519s-.014.025-.008.036c.006.01.013.008.058.008 1.748.003 3.495.002 5.243.002.03-.001.034-.006.035-.033v-1.539zm4.177-3.43c0 .013-.007.023-.02.024-.346.006-.692.004-1.037.004-.014-.002-.022-.01-.022-.024-.005-.434-.007-.869-.01-1.303 0-.072-.006-.071.07-.07l.733-.003c.041 0 .081.002.12.015.093.025.16.107.165.204.006.431.002 1.153.001 1.153zm2.67.244a1.953 1.953 0 0 0-.883-.222h-.18c-.04-.001-.04-.003-.042-.04V10.21c0-.132-.007-.263-.025-.394a1.823 1.823 0 0 0-.153-.53 1.533 1.533 0 0 0-.677-.71 2.167 2.167 0 0 0-1-.258c-.153-.003-.567 0-.72 0-.07 0-.068.004-.068-.065V7.76c0-.031-.01-.041-.046-.039H17.93s-.016 0-.023.007c-.006.006-.008.012-.008.023v.546c-.008.036-.057.015-.082.022h-.95c-.022.002-.028.008-.03.032v1.481c0 .09-.004.082.082.082h.913c.082 0 .072.128.072.128V11.19s.003.117-.06.117h-1.482c-.068 0-.06.082-.06.082v1.445s-.01.068.064.068h1.457c.082 0 .076-.006.076.079v3.225c0 .088-.007.081.082.081h1.43c.09 0 .082.007.082-.08v-3.27c0-.029.006-.035.033-.035l2.323-.003c.098 0 .191.02.28.061a.46.46 0 0 1 .274.407c.008.395.003.79.003 1.185 0 .259-.107.367-.33.367h-1.218c-.023.002-.029.008-.028.033.184.437.374.871.57 1.303a.045.045 0 0 0 .04.026c.17.005.34.002.51.003.15-.002.517.004.666-.01a2.03 2.03 0 0 0 .408-.075c.59-.18.975-.698.976-1.313v-1.981c0-.128-.01-.254-.034-.38 0 .078-.029-.641-.724-.998z"/></svg></dt><dd>杏仁牛奶巧克力</dd></div>
 </dl><div class="credits"><div data-t="9">RBMK fan films by Yi</div>
 <div><span data-t="12">Original work by</span> <a href="https://x.com/emouniverse26" target="_blank" rel="noopener noreferrer">@emouniverse26</a></div></div></footer>
-<script src="languages.js?v=2"></script></html>
+<script src="languages.js?v=3"></script></html>

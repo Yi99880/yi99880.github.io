@@ -23,7 +23,14 @@ const translations={
     "Oldest first",
     "No matching titles",
     "Clear search",
-    "Sort by release date"
+    "Sort by release date",
+    "Gallery",
+    "Little moments from their many universes.",
+    "View on X",
+    "Previous photo",
+    "Next photo",
+    "Close",
+    "Open full image"
   ],
   "zh-CN": [
     "正片",
@@ -49,7 +56,14 @@ const translations={
     "最早优先",
     "没有找到相关作品",
     "清空搜索",
-    "按发布日期排序"
+    "按发布日期排序",
+    "图集",
+    "不同宇宙里，属于他们的小小瞬间。",
+    "查看 X 原帖",
+    "上一张",
+    "下一张",
+    "关闭",
+    "查看原图"
   ],
   "ko": [
     "본편",
@@ -75,7 +89,14 @@ const translations={
     "오래된순",
     "검색 결과가 없습니다",
     "검색어 지우기",
-    "공개일순 정렬"
+    "공개일순 정렬",
+    "갤러리",
+    "수많은 세계 속 두 사람의 작은 순간들.",
+    "X에서 원문 보기",
+    "이전 사진",
+    "다음 사진",
+    "닫기",
+    "원본 보기"
   ],
   "ja": [
     "本編",
@@ -101,7 +122,14 @@ const translations={
     "古い順",
     "該当する作品はありません",
     "検索をクリア",
-    "公開日順に並べ替え"
+    "公開日順に並べ替え",
+    "ギャラリー",
+    "いくつもの世界で、ふたりが過ごす小さなひととき。",
+    "Xで投稿を見る",
+    "前の写真",
+    "次の写真",
+    "閉じる",
+    "原寸で見る"
   ],
   "es": [
     "Películas",
@@ -127,7 +155,14 @@ const translations={
     "Más antiguos",
     "No se encontraron títulos",
     "Borrar búsqueda",
-    "Ordenar por fecha de estreno"
+    "Ordenar por fecha de estreno",
+    "Galería",
+    "Pequeños momentos de sus muchos universos.",
+    "Ver en X",
+    "Foto anterior",
+    "Foto siguiente",
+    "Cerrar",
+    "Ver imagen completa"
   ],
   "id": [
     "Film",
@@ -153,7 +188,14 @@ const translations={
     "Terlama",
     "Judul tidak ditemukan",
     "Hapus pencarian",
-    "Urutkan menurut tanggal rilis"
+    "Urutkan menurut tanggal rilis",
+    "Galeri",
+    "Momen kecil dari berbagai semesta mereka.",
+    "Lihat di X",
+    "Foto sebelumnya",
+    "Foto berikutnya",
+    "Tutup",
+    "Lihat gambar penuh"
   ]
 };
 const searchBox=document.querySelector('#query'),order=document.querySelector('#order'),clearButton=document.querySelector('#clear');
@@ -177,11 +219,13 @@ function render(){
  clearButton.hidden=!searchBox.value;
 }
 function resetSearch(){searchBox.value='';render();searchBox.focus()}
+if(searchBox){
 clearButton.onclick=resetSearch;
 empty.querySelector('button').onclick=resetSearch;
 searchBox.oninput=render;order.onchange=render;
-document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>{order.value='original';searchBox.value='';render()}));
+document.querySelectorAll('nav a[href^="#"]').forEach(a=>a.addEventListener('click',()=>{order.value='original';searchBox.value='';render()}));
 render();
+}
 const menu=document.querySelector('#lang');
 function switchLanguage(code){
  if(!Object.hasOwn(translations,code))code='en';
@@ -189,12 +233,15 @@ function switchLanguage(code){
  document.documentElement.lang=menu.value=code;
  document.querySelectorAll('[data-t]').forEach(el=>el.textContent=t[el.dataset.t]);
  menu.setAttribute('aria-label',t[10]);
+ if(searchBox){
  searchBox.placeholder=t[17];
  searchBox.setAttribute('aria-label',t[17]);
  clearButton.setAttribute('aria-label',t[22]);
  order.setAttribute('aria-label',t[23]);
+ }
+ document.querySelectorAll('[data-label]').forEach(el=>el.setAttribute('aria-label',t[el.dataset.label]));
  const fmt=new Intl.DateTimeFormat(code,{dateStyle:'medium',timeZone:'UTC'});
- for(const item of items)item.time.textContent=fmt.format(new Date(item.time.dateTime));
+ document.querySelectorAll('time[datetime]').forEach(el=>el.textContent=fmt.format(new Date(el.dateTime)));
  try{localStorage.setItem('archiveLanguage',code)}catch{}
 }
 menu.addEventListener('change',()=>switchLanguage(menu.value));
