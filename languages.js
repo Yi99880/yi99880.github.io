@@ -247,3 +247,6 @@ function switchLanguage(code){
 menu.addEventListener('change',()=>switchLanguage(menu.value));
 let choice='en';try{choice=localStorage.getItem('archiveLanguage')||'en'}catch{}
 switchLanguage(choice);
+
+function bookLabel(){document.getElementById('bookLink').textContent=({en:'Guestbook','zh-CN':'留言簿',ko:'방명록',ja:'ゲストブック',es:'Libro de visitas',id:'Buku tamu'})[menu.value]}
+menu.addEventListener('change',bookLabel);bookLabel()
